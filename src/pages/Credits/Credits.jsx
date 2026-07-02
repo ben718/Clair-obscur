@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 import { useWindowSize } from "../../utils/useWindowSize";
 import "../../App.css";
@@ -10,10 +10,15 @@ import { ParagraphAnimation } from "../../components/textAnimations/ParagraphAni
 import classNames from "classnames";
 import Header from "../../components/Header";
 import { useLocation } from "react-router-dom";
+import { useDocumentMeta } from "../../utils/useDocumentMeta";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export const Credits = () => {
+  useDocumentMeta(
+    "Crédits",
+    "L'équipe de l'agence Clair Obscur : direction artistique, scénario, réalisation et 3D.",
+  );
   const canvasRef = useRef(null);
   const containerRef = useRef();
   const scrollIconAnimation = useRef(null);
@@ -48,7 +53,6 @@ export const Credits = () => {
       clearTimeout(scrollTimeout);
     };
   }, []);
-  console.log(scrollingDown);
 
   useEffect(() => {
     // Reset scroll position
@@ -145,7 +149,12 @@ export const Credits = () => {
     offset: ["start start", "end start"],
   });
 
-  const images = useMemo(() => {
+  const imagesRef = useRef([]);
+
+  // Le préchargement (et son effet de bord setImagesLoaded) doit se faire après le
+  // montage du composant : le faire pendant le rendu (ex. dans un useMemo) déclenche
+  // "Can't perform a React state update on a component that hasn't mounted yet".
+  useEffect(() => {
     const loadedImages = [];
     let loadedCount = 0;
     const totalImages = 311;
@@ -158,30 +167,28 @@ export const Credits = () => {
       img.src = imagesLinkBasedOnDevice + `${i}.webp`;
       img.onload = () => {
         loadedCount++;
-        if (loadedCount >= imagesToPreload && !imagesLoaded) {
+        if (loadedCount >= imagesToPreload) {
           setImagesLoaded(true);
         }
       };
       loadedImages.push(img);
     }
-    return loadedImages;
+    imagesRef.current = loadedImages;
   }, []);
 
-  const render = useCallback(
-    (index) => {
-      if (images[index]) {
-        const canvas = canvasRef.current;
-        const context = canvas?.getContext("2d");
-        if (context) {
-          context.clearRect(0, 0, canvas.width, canvas.height);
-          if (images[index].complete) {
-            context.drawImage(images[index], 0, 0, canvas.width, canvas.height);
-          }
+  const render = useCallback((index) => {
+    const images = imagesRef.current;
+    if (images[index]) {
+      const canvas = canvasRef.current;
+      const context = canvas?.getContext("2d");
+      if (context) {
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        if (images[index].complete) {
+          context.drawImage(images[index], 0, 0, canvas.width, canvas.height);
         }
       }
-    },
-    [images],
-  );
+    }
+  }, []);
 
   const currentIndex = useTransform(scrollYProgress, [0, 1], [0, 312]);
 
@@ -198,6 +205,7 @@ export const Credits = () => {
   return (
     <div>
       <Header />
+      <h1 className="sr-only">Crédits - L'équipe de l'agence Clair Obscur</h1>
       <div id="memberSection" className="h-[1200vh] bg-white z-5">
         <div ref={containerRef} className="relative h-[1200vh] bg-white">
           <div className="font-fujiwara-black-italic w-full bottom-10 fixed flex flex-col justify-center items-center gap-4 mix-blend-difference z-10 bottom-0">

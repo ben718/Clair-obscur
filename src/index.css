@@ -1,11 +1,26 @@
 @import "tailwindcss";
 
+@keyframes blurFadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-2px, 4px) scale(0.9);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
 @font-face {
   font-family: FujiwaraBlack;
   font-style: normal;
   font-weight: 200 700;
   font-display: swap;
-  src: url("/fonts/Fujiwara B Black.ttf") format("truetype");
+  src:
+    url("/fonts/Fujiwara B Black.woff2") format("woff2"),
+    url("/fonts/Fujiwara B Black.ttf") format("truetype");
 }
 
 @font-face {
@@ -13,7 +28,9 @@
   font-style: normal;
   font-weight: 200 700;
   font-display: swap;
-  src: url("/fonts/Fujiwara B Black Italic.ttf") format("truetype");
+  src:
+    url("/fonts/Fujiwara B Black Italic.woff2") format("woff2"),
+    url("/fonts/Fujiwara B Black Italic.ttf") format("truetype");
 }
 
 @font-face {
@@ -21,7 +38,9 @@
   font-style: normal;
   font-weight: 200 700;
   font-display: swap;
-  src: url("/fonts/Fujiwara B Bold.ttf") format("truetype");
+  src:
+    url("/fonts/Fujiwara B Bold.woff2") format("woff2"),
+    url("/fonts/Fujiwara B Bold.ttf") format("truetype");
 }
 
 @font-face {
@@ -29,7 +48,9 @@
   font-style: normal;
   font-weight: 200 700;
   font-display: swap;
-  src: url("/fonts/Fujiwara B Bold Italic.ttf") format("truetype");
+  src:
+    url("/fonts/Fujiwara B Bold Italic.woff2") format("woff2"),
+    url("/fonts/Fujiwara B Bold Italic.ttf") format("truetype");
 }
 
 @font-face {
@@ -37,7 +58,9 @@
   font-style: normal;
   font-weight: 200 700;
   font-display: swap;
-  src: url("/fonts/Fujiwara A Medium.ttf") format("truetype");
+  src:
+    url("/fonts/Fujiwara A Medium.woff2") format("woff2"),
+    url("/fonts/Fujiwara A Medium.ttf") format("truetype");
 }
 
 @font-face {
@@ -45,7 +68,9 @@
   font-style: normal;
   font-weight: 200 700;
   font-display: swap;
-  src: url("/fonts/Fujiwara A Medium Italic.ttf") format("truetype");
+  src:
+    url("/fonts/Fujiwara A Medium Italic.woff2") format("woff2"),
+    url("/fonts/Fujiwara A Medium Italic.ttf") format("truetype");
 }
 
 @font-face {
@@ -53,7 +78,9 @@
   font-style: normal;
   font-weight: 200 700;
   font-display: swap;
-  src: url("/fonts/Fujiwara A Light Italic.ttf") format("truetype");
+  src:
+    url("/fonts/Fujiwara A Light Italic.woff2") format("woff2"),
+    url("/fonts/Fujiwara A Light Italic.ttf") format("truetype");
 }
 
 @font-face {
@@ -61,7 +88,9 @@
   font-style: normal;
   font-weight: 200 700;
   font-display: swap;
-  src: url("/fonts/Fujiwara B Regular.ttf") format("truetype");
+  src:
+    url("/fonts/Fujiwara B Regular.woff2") format("woff2"),
+    url("/fonts/Fujiwara B Regular.ttf") format("truetype");
 }
 
 @theme {

@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import item from "/logo/itemBlanc.svg";
 import logo from "/logo/logo.svg";
-import homeIcon from "/images/icons/home.svg";
 import { useIsMobile } from "../utils/useIsMobile";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useWindowSize } from "../utils/useWindowSize";
@@ -76,6 +75,7 @@ export const Header = () => {
         <div className="col-start-1 h-auto md:w-full">
           <button
             className="cursor-pointer w-30 lg:w-35 h-20 lg:h-25 absolute top-[20%] lg:top-[10%]"
+            aria-label="Retour à l'accueil"
             onClick={() => {
               setOpen(false);
               if (location.pathname === "/") {
@@ -86,12 +86,13 @@ export const Header = () => {
               }
             }}
           >
-            <img className="" src={logo} alt="item" />
+            <img className="" src={logo} alt="Logo Agence Clair Obscur" />
           </button>
         </div>
         <div className="hidden md:flex col-start-2 justify-center h-auto md:w-full">
           <button
             className="cursor-pointer w-8 lg:w-10"
+            aria-label="Retour à l'accueil"
             onClick={() => {
               setOpen(false);
               if (location.pathname === "/") {
@@ -102,7 +103,7 @@ export const Header = () => {
               }
             }}
           >
-            <img src={item} alt="item" />
+            <img src={item} alt="" />
           </button>
         </div>
 

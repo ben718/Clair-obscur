@@ -38,12 +38,12 @@ export const ProjectSection: React.FC<ProjectSectionProps> = ({ project }) => {
       {/* Contenu */}
       <div className="absolute inset-x-0 bottom-0 m-8 flex w-screen flex-row justify-between md:m-16 lg:m-20 xl:m-28">
         <div className="z-10 flex flex-col font-fujiwara-black-italic mix-blend-difference">
-          <h1 className="text-2xl font-bold text-white sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl xl:whitespace-nowrap">
+          <h3 className="text-2xl font-bold text-white sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl xl:whitespace-nowrap">
             {project.brand.toUpperCase()}
-          </h1>
-          <h2 className="text-sm font-bold text-white sm:text-base md:text-xl lg:text-2xl xl:text-3xl">
+          </h3>
+          <p className="text-sm font-bold text-white sm:text-base md:text-xl lg:text-2xl xl:text-3xl">
             {project.name}
-          </h2>
+          </p>
         </div>
 
         {/* Affichage conditionnel de la section description */}

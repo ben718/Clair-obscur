@@ -6,10 +6,15 @@ import OfferSection from "../components/sections/OfferSection";
 import ProjectSection from "../components/sections/ProjectSection";
 import FooterV2 from "../components/FooterV2";
 import { useEffect } from "react";
-import { ScrollTrigger } from "gsap/all";
+import ScrollTrigger from "gsap/ScrollTrigger";
+import { useDocumentMeta } from "../utils/useDocumentMeta";
 
 export function Home() {
   const projects = getAllProjects();
+  useDocumentMeta(
+    "Accueil",
+    "Clair Obscur est une agence de production créative : vidéo, photo, design graphique, image de marque et stratégie web. Nous transformons l'utopie en réalité.",
+  );
   useEffect(() => {
     ScrollTrigger.refresh();
 

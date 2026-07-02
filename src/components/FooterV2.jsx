@@ -1,11 +1,10 @@
-import React, { useState } from "react";
-import { Canvas } from "@react-three/fiber";
-import { Model } from "./3d/Model";
-import { HeroGradient } from "./HeroGradient/HeroGradient";
-import FluidGradientCanvas from "./FluidGradientCanvas/FluidGradientCanvas";
-import { Environment } from "@react-three/drei";
+import React, { lazy, Suspense, useState } from "react";
 import logo from "/logo/logo.svg";
 import Form from "../pages/Contact/Form";
+
+// Three.js/@react-three ne sont chargés qu'une fois ce composant monté,
+// pour ne pas alourdir le bundle initial de la page d'accueil.
+const LogoCanvasFooter = lazy(() => import("./3d/LogoCanvasFooter"));
 
 export const FooterV2 = () => {
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -92,11 +91,11 @@ export const FooterV2 = () => {
                   <span>@</span> - <span>contact@agenceclairobscur.com</span>
                 </button>
               </div>
-              <h1 className="hidden lg:block text-sm">
+              <p className="hidden lg:block text-sm">
                 Clair Obscur a une équipe dévouée et talentueuse. Clair Obscur
                 sait comment captiver son audience. Transformons l'utopie en
                 réel, écrivez nous.
-              </h1>
+              </p>
             </div>
           </div>
           <div className="w-1/3 py-5 ">
@@ -106,34 +105,9 @@ export const FooterV2 = () => {
             écrivez nous.
           </h1> */}
             <div className="absolute top-50 lg:top-0 w-full h-1/2 lg:w-1/3 lg:h-full top-0 ">
-              <Canvas
-                gl={{ antialias: false, preserveDrawingBuffer: false }}
-                className="w-full h-full"
-              >
-                <Environment files="https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/1k/studio_small_03_1k.exr" />
-                <directionalLight
-                  color="white"
-                  position={[0, 0, 0]}
-                  intensity={70.5}
-                />
-                <ambientLight intensity={0.5} />
-                <directionalLight
-                  color="white"
-                  position={[-5, 0, -5]}
-                  intensity={70.5}
-                />
-                <directionalLight
-                  color="white"
-                  position={[0, 1, 0]}
-                  intensity={70.5}
-                />
-                <Model
-                  position={[0, 0.3, 0]}
-                  rotation={[4.5, 0.7, 2.3]}
-                  scale={50}
-                  enableRotatingEffect={true}
-                />
-              </Canvas>
+              <Suspense fallback={null}>
+                <LogoCanvasFooter />
+              </Suspense>
             </div>
           </div>
         </div>

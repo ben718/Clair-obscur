@@ -85,11 +85,11 @@ export const projectsList: ProjectsList = [
           }
         },
                 keyImages: [
-          "/images/projects/heritage/img6.png",
-          "/images/projects/heritage/img2.png",
-          "/images/projects/heritage/img3.png",
-          "/images/projects/heritage/img4.png",
-          "/images/projects/heritage/img5.png",
+          "/images/projects/heritage/img6.webp",
+          "/images/projects/heritage/img2.webp",
+          "/images/projects/heritage/img3.webp",
+          "/images/projects/heritage/img4.webp",
+          "/images/projects/heritage/img5.webp",
         ],
       },
       {

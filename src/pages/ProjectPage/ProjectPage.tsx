@@ -4,6 +4,7 @@ import Header from "../../components/Header";
 import { getAllProjects, type Project } from "../../projectsList";
 import BlurFadeTextAnimation from "../../components/textAnimations/BlurFadeTextAnimation";
 import { useIsMobile } from "../../utils/useIsMobile";
+import { useDocumentMeta } from "../../utils/useDocumentMeta";
 
 export const ProjectPage: React.FC = () => {
   const { projectSlug } = useParams<{ projectSlug: string }>();
@@ -21,6 +22,11 @@ export const ProjectPage: React.FC = () => {
 
   // Récupérer les données du projet à partir du slug
   const project = getProjectBySlug(projectSlug || "");
+
+  useDocumentMeta(
+    project ? `${project.brand} - ${project.name}` : "Projet introuvable",
+    project?.description?.trim().replace(/\s+/g, " "),
+  );
 
   // // Scroll en haut de la page au chargement
   // useEffect(() => {
@@ -126,95 +132,64 @@ export const ProjectPage: React.FC = () => {
         </section>
       )}
 
-      {/* Grille d'images */}
+      {/* Grille d'images : alterne un visuel pleine largeur puis une paire, sans jamais sauter d'image */}
       {project.keyImages && project.keyImages.length > 0 && (
         <section className="w-full px-5 sm:px-10 lg:px-20 pb-32 flex flex-col gap-10 lg:gap-32">
-          {/* Première image pleine largeur */}
-          {project.keyImages[0] && (
-            <div className="w-full h-[60vh] lg:h-screen bg-white/5 relative overflow-hidden">
-              <img
-                src={project.keyImages[0]}
-                alt={`${project.name} 1`}
-                className="w-full h-full object-cover"
-              />
-            </div>
-          )}
+          {(() => {
+            const groups: string[][] = [];
+            let i = 0;
+            let takePair = false;
+            while (i < project.keyImages!.length) {
+              const size = takePair ? 2 : 1;
+              groups.push(project.keyImages!.slice(i, i + size));
+              i += size;
+              takePair = !takePair;
+            }
 
-          {/* Grille stylisée pour les images 2 et 3 */}
-          {(project.keyImages[1] || project.keyImages[2]) && (
-            <div className="flex flex-col lg:flex-row gap-10 lg:gap-20 items-center">
-              {project.keyImages[1] && (
-                <div className="w-full lg:w-1/2 h-[50vh] lg:h-[80vh] bg-white/5 relative overflow-hidden">
-                  <img
-                    src={project.keyImages[1]}
-                    alt={`${project.name} 2`}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              )}
-              {project.keyImages[2] && (
-                <div className="w-full lg:w-1/2 h-[50vh] lg:h-[60vh] bg-white/5 relative overflow-hidden lg:mt-32">
-                  <img
-                    src={project.keyImages[2]}
-                    alt={`${project.name} 3`}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              )}
-            </div>
-          )}
+            return groups.map((group, groupIndex) => {
+              if (group.length === 1) {
+                return (
+                  <div
+                    key={groupIndex}
+                    className="w-full h-[60vh] lg:h-screen bg-white/5 relative overflow-hidden"
+                  >
+                    <img
+                      src={group[0]}
+                      alt={`${project.name} ${groupIndex + 1}`}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                );
+              }
 
-          {/* Grille normale pour les images 4 et 5 */}
-          {project.keyImages.slice(3, 4).map((img, idx) => (
-            <div
-              key={idx + 3}
-              className="w-full h-[50vh] lg:h-screen bg-white/5 relative overflow-hidden"
-            >
-              <img
-                src={img}
-                alt={`${project.name} ${idx + 4}`}
-                className="w-full h-full object-cover"
-              />
-            </div>
-          ))}
-
-          {/* Grille stylisée pour les images 6 et 7 */}
-          {(project.keyImages[5] || project.keyImages[6]) && (
-            <div className="flex flex-col lg:flex-row gap-10 lg:gap-20 items-center">
-              {project.keyImages[5] && (
-                <div className="w-full lg:w-1/2 h-[50vh] lg:h-[80vh] bg-white/5 relative overflow-hidden">
-                  <img
-                    src={project.keyImages[5]}
-                    alt={`${project.name} 6`}
-                    className="w-full h-full object-cover"
-                  />
+              return (
+                <div
+                  key={groupIndex}
+                  className="flex flex-col lg:flex-row gap-10 lg:gap-20 items-center"
+                >
+                  <div className="w-full lg:w-1/2 h-[50vh] lg:h-[80vh] bg-white/5 relative overflow-hidden">
+                    <img
+                      src={group[0]}
+                      alt={`${project.name} ${groupIndex + 1}`}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  {group[1] && (
+                    <div className="w-full lg:w-1/2 h-[50vh] lg:h-[60vh] bg-white/5 relative overflow-hidden lg:mt-32">
+                      <img
+                        src={group[1]}
+                        alt={`${project.name} ${groupIndex + 2}`}
+                        loading="lazy"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  )}
                 </div>
-              )}
-              {project.keyImages[6] && (
-                <div className="w-full lg:w-1/2 h-[50vh] lg:h-[60vh] bg-white/5 relative overflow-hidden lg:mt-32">
-                  <img
-                    src={project.keyImages[6]}
-                    alt={`${project.name} 7`}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Grille normale pour les images 8 et plus */}
-          {project.keyImages.slice(7).map((img, idx) => (
-            <div
-              key={idx + 3}
-              className="w-full h-[50vh] lg:h-screen bg-white/5 relative overflow-hidden"
-            >
-              <img
-                src={img}
-                alt={`${project.name} ${idx + 4}`}
-                className="w-full h-full object-cover"
-              />
-            </div>
-          ))}
+              );
+            });
+          })()}
         </section>
       )}
 

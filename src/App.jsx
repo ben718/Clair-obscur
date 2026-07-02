@@ -7,12 +7,15 @@ import {
   useLocation,
 } from "react-router-dom";
 import Home from "./pages/Home";
-import { useEffect, useRef } from "react";
-import ProjectPage from "./pages/ProjectPage/ProjectPage";
-import Credits from "./pages/Credits/Credits";
-import Contact from "./pages/Contact/Contact";
+import { Suspense, lazy, useEffect, useRef } from "react";
 import Lenis from "lenis";
-import Galerie from "./pages/Galerie/Galerie";
+
+// Ces pages embarquent des scènes 3D/canvas lourdes : on les charge à la demande
+// plutôt que dans le bundle initial pour accélérer le premier chargement de l'accueil.
+const ProjectPage = lazy(() => import("./pages/ProjectPage/ProjectPage"));
+const Credits = lazy(() => import("./pages/Credits/Credits"));
+const Contact = lazy(() => import("./pages/Contact/Contact"));
+const Galerie = lazy(() => import("./pages/Galerie/Galerie"));
 
 function AppRoutes() {
   const lenisRef = useRef(null);
@@ -47,13 +50,15 @@ function AppRoutes() {
   }, [location.pathname]);
 
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/galerie" element={<Galerie />} />
-      <Route path="/credits" element={<Credits />} />
-      <Route path="/contact" element={<Contact />} />
-      <Route path="/:projectSlug" element={<ProjectPage />} />
-    </Routes>
+    <Suspense fallback={null}>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/galerie" element={<Galerie />} />
+        <Route path="/credits" element={<Credits />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/:projectSlug" element={<ProjectPage />} />
+      </Routes>
+    </Suspense>
   );
 }
 

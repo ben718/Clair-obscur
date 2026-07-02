@@ -147,24 +147,6 @@ export default function BlurFadeTextAnimation({
   // ── Render Unifié ───────────────────────────────────────────────────────────
   return (
     <>
-      {/* On injecte les styles uniquement si on n'utilise pas GSAP */}
-      {!useGSAP && (
-        <style>{`
-          @keyframes blurFadeIn {
-            from {
-              opacity: 0;
-              transform: translate(-2px, 4px) scale(0.9);
-              filter: blur(6px);
-            }
-            to {
-              opacity: 1;
-              transform: translate(0, 0) scale(1);
-              filter: blur(0);
-            }
-          }
-        `}</style>
-      )}
-
       <span
         ref={useGSAP ? containerRef : null}
         key={!useGSAP ? key : undefined}

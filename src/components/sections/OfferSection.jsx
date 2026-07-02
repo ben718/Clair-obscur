@@ -1,5 +1,4 @@
 import React from "react";
-import img1 from "/images/projects/heritage/img1.png";
 import item from "/logo/item.svg";
 import whiteItem from "/logo/itemBlanc.svg";
 import brandImg from "/images/brandIcon2.png";
@@ -66,6 +65,7 @@ export const OfferSection = () => {
               <img
                 src={shopImg}
                 alt="Clair Obscur"
+                loading="lazy"
                 className="w-full h-full object-right object-cover"
               />
             </div>
@@ -80,6 +80,7 @@ export const OfferSection = () => {
               <img
                 src={test}
                 alt="Clair Obscur"
+                loading="lazy"
                 className="w-full h-full object-left object-cover"
               />
             </div>

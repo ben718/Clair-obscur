@@ -50,8 +50,6 @@ export function Model({
       targetRef.current.position.y = positionY.get() * 1.2;
       targetRef.current.rotation.x =
         rotationX.get() * rotationSpeed + baseXRotation;
-      // console.log(targetRef.current.position);
-      console.log(scrollYProgress.get());
     }
   });
   if (enableFloatingEffect) {

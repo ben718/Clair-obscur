@@ -1,6 +1,6 @@
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/all";
+import { SplitText } from "gsap/SplitText";
 import React, { useEffect, useRef } from "react";
 import { twMerge } from "tailwind-merge";
 

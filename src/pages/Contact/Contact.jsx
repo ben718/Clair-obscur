@@ -4,8 +4,13 @@ import FluidGradientCanvas from "../../components/FluidGradientCanvas/FluidGradi
 import logo from "/logo/logo.svg";
 import ContactBG from "/images/contact-background.webp";
 import Form from "./Form";
+import { useDocumentMeta } from "../../utils/useDocumentMeta";
 
 const Contact = () => {
+  useDocumentMeta(
+    "Contact",
+    "Contactez l'agence Clair Obscur pour vos projets vidéo, photo et design graphique.",
+  );
   const [currentTime, setCurrentTime] = useState("");
   const [isFormOpen, setIsFormOpen] = useState(false);
 
@@ -41,6 +46,7 @@ const Contact = () => {
       {/* Section réseau socieux + contact */}
       <section className="relative flex-1 h-full contact-page z-10 font-fujiwara-bold text-2xl transition-all duration-500">
         <div className="contact-copy absolute top-0 left-0 w-full h-full flex flex-col gap-[2rem] justify-center items-center">
+          <h1 className="sr-only">Contact - Agence Clair Obscur, basée à Paris</h1>
           <div className="flex items-center justify-center flex-col gap-4">
             <img
               src={logo}
