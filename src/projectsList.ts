@@ -68,6 +68,7 @@ export const projectsList: ProjectsList = [
                       Cet immeuble dans un quartier n’est pas juste des briques et du béton, c’est un héritage.
   `,
         projectUrl: "/heritage",
+        videoUrl: "1254054397",
         credits: {
           realisationProduction: {
             realisation: ["Clair Obscur"],
